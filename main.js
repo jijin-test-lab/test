@@ -43,16 +43,18 @@ mode.onclick=()=>{
  recruiter=!recruiter;
  document.body.classList.toggle('recruit',recruiter);mode.setAttribute('aria-pressed',String(recruiter));
  mode.querySelector('span').textContent=recruiter?'Cinematic mode':'Recruiter mode';
+ if(!recruiter)setPortrait(true);
  [...groups,...projects].forEach((d,i)=>d.open=recruiter||i===index||i===groups.length);
  $(active).scrollIntoView({behavior:'instant'});syncMotion();
 };
 const flip=$('#flip');
-flip.onclick=()=>{
- const state=flip.getAttribute('aria-pressed')!=='true';
- flip.setAttribute('aria-pressed',String(state));
- all('.portrait img').forEach((img,i)=>img.hidden=(i===0)===state);
- flip.firstChild.textContent=state?'View professional portrait ':'View anime portrait ';
-};
+function setPortrait(showAnime){
+ flip.setAttribute('aria-pressed',String(showAnime));
+ all('.portrait img').forEach((img,i)=>img.hidden=(i===0)===showAnime);
+ flip.firstChild.textContent=showAnime?'View professional portrait ':'View anime portrait ';
+}
+setPortrait(true);
+flip.onclick=()=>setPortrait(flip.getAttribute('aria-pressed')!=='true');
 const dialog=$('dialog');
 all('#gallery a').forEach(a=>a.onclick=e=>{
  if(!dialog.showModal)return;
